@@ -1,5 +1,18 @@
-students ={"name", "age", "course", "grades"}
-grades = [5, 4, 3, 5, 4]
-print(input("Inter your name"), int(input("Inter your age")))
-average = sum(grades) /  len(grades)
-print (average)
+import time
+import numpy as np
+class Timer:
+    def __enter__(self):
+        self.start = time.time()
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        end = time.time()
+        elapsed = end - self.start
+        print(f"Время выполнения блока: {elapsed:.6f} секунд")
+
+with Timer():
+# Пример матр операций — умножение больших матриц
+    size = 500
+    A = np.random.rand(size, size)
+    B = np.random.rand(size, size)
+    C = np.dot(A, B)
